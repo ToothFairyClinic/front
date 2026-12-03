@@ -326,6 +326,8 @@ export const BlogPostPage: FC = () => {
                 />
                 <PostAuthorCard author={post.author} />
                 {faqList.length > 0 && <HomeFaq title={t("Часті запитання")} items={faqList} embedded />}
+                {/* На мобільних бічної колонки немає: картка запису після статті (котик на мобільних прихований) */}
+                <ServiceBookingCard hasPrices={false} mascot="book" className="lg:hidden" />
                 <p className="text-sm text-darkGray/70 dark:text-white/60 border-t border-paleOlive dark:border-white/20 pt-6">
                   {t("Матеріал має інформаційний характер і не замінює консультацію лікаря. Для встановлення діагнозу та призначення лікування зверніться до стоматолога.")}
                 </p>
