@@ -110,6 +110,15 @@ export const SEOMeta = ({
             "postalCode": "09100",
             "addressCountry": "UA"
         },
+        // години з контактів і футера: пн-сб 9:30-19:00
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:30",
+                "closes": "19:00"
+            }
+        ],
         "priceRange": "$$"
     };
 

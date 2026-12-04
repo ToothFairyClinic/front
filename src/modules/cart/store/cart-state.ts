@@ -26,7 +26,6 @@ export const addItemToCart = (id: string) => {
 
   if (cart[id]) {
     cart[id] += 1;
-    console.log(cart[id]);
   } else {
     cart[id] = 1;
   }

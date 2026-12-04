@@ -161,7 +161,6 @@ export const DoctorDetailPage: FC = () => {
     </>
   );
 
-  // сертифікат у базі - рядок public_id (старий формат) або { image, alt, alt_en } (адмінка з 17.11.2026)
   const certificates: Certificate[] = (
     Array.isArray(doctor.certificates)
       ? doctor.certificates

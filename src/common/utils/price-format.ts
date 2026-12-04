@@ -22,3 +22,10 @@ export const formatPrice = (price: string | null | undefined, isEn: boolean) => 
   if (/грн|uah/i.test(value)) return value;
   return `${value} ${currency}`;
 };
+
+/** Числа з ціни для розмітки: "13 700 - 24 700" -> [13700, 24700]; у "год / 4200" - лише сума після "/". */
+export const priceNumbers = (price?: string | null) => {
+  if (!price) return [];
+  const value = /год|хв/i.test(price) ? price.split("/").pop() || "" : price;
+  return (value.replace(/(\d)\s+(?=\d{3}\b)/g, "$1").match(/\d+/g) || []).map(Number);
+};

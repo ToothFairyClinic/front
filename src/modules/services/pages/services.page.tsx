@@ -18,6 +18,7 @@ import { Breadcrumbs, buildBreadcrumbSchema, Crumb } from "@app/common/component
 import { useGetServiceBySlugQuery } from "@app/core/types";
 import { AdvancedImage } from "@cloudinary/react";
 import { doctorPath } from "@app/common/utils/doctors-path";
+import { priceNumbers } from "@app/common/utils/price-format";
 
 const DoctorImageItem: FC<{ imagePublicId: string; altText: string }> = ({ imagePublicId, altText }) => {
   const transformations = useMemo(() => ["w_128", "h_128", "f_auto", "q_auto", "c_fill", "g_face"], []);
@@ -142,19 +143,46 @@ export const ServicePage: FC<ServicePageProps> = () => {
   const schemaGraph = useMemo((): Record<string, any>[] | undefined => {
     if (!service) return undefined;
 
+    const pageUrl = `https://toothfairy.clinic/${currentLang}/services/${slug}`;
+    // ціна з рядків прайсу цієї послуги: найменша і найбільша сума
+    const prices = priceRows.flatMap((row) => priceNumbers(row.price)).filter((n) => n > 0);
+    const doctors = (service.personnel_services ?? []).flatMap((item) => (item.personnel ? [item.personnel] : []));
+
     const serviceSchema = {
       "@type": "Service",
+      "@id": `${pageUrl}/#service`,
       "serviceType": "Dentistry",
       "name": serviceName,
       "description": description || (isEn
         ? `Professional ${serviceName} in Bila Tserkva.`
         : `Професійна послуга ${serviceName} у Білій Церкві.`),
       "image": fullImageUrl,
-      "provider": {
-        "@id": "https://toothfairy.clinic/#organization",
-        "@type": "Dentist",
-        "name": isEn ? "Tooth Fairy Dental Clinic" : "Стоматологічна клініка Зубна Фея"
-      },
+      "url": pageUrl,
+      // клініка і лікарі, які надають послугу (ті самі, що в блоці лікарів на сторінці)
+      "provider": [
+        { "@id": "https://toothfairy.clinic/#organization" },
+        ...doctors.map((doctor) => ({
+          "@type": "Person",
+          "name": isEn ? (doctor.name_en || doctor.name) : doctor.name,
+          "url": `https://toothfairy.clinic${doctorPath(currentLang, isEn ? (doctor.slug_en || doctor.slug || doctor.id) : (doctor.slug || doctor.id))}`,
+          "jobTitle": doctor.categories?.[0]?.category
+            ? (isEn && doctor.categories[0].category.title_en ? doctor.categories[0].category.title_en : doctor.categories[0].category.title)
+            : (isEn ? "Dentist" : "Лікар-стоматолог"),
+          "worksFor": { "@id": "https://toothfairy.clinic/#organization" },
+        })),
+      ],
+      ...(prices.length > 0 ? {
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "UAH",
+          "lowPrice": Math.min(...prices),
+          "highPrice": Math.max(...prices),
+          "offerCount": priceRows.length,
+          "url": pageUrl,
+          "availability": "https://schema.org/InStock",
+          "seller": { "@id": "https://toothfairy.clinic/#organization" },
+        },
+      } : {}),
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": isEn ? "Bila Tserkva" : "Біла Церква"
@@ -184,7 +212,7 @@ export const ServicePage: FC<ServicePageProps> = () => {
     };
 
     return [serviceSchema, faqSchema, breadcrumbSchema];
-  }, [service, serviceName, description, isEn, fullImageUrl, faqList, crumbs, currentLang, slug]);
+  }, [service, serviceName, description, isEn, fullImageUrl, faqList, crumbs, currentLang, slug, priceRows]);
 
   if (error) return <ShowInfo type="error"><p>{t("Упс, сталася помилка")}</p></ShowInfo>;
   if (loading) return <ShowInfo type="info"><p>{t("Завантаження...")}</p></ShowInfo>;

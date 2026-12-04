@@ -8,9 +8,10 @@ import { SEOMeta } from "@app/common/components/seo-meta/seo-metadata";
 import { Breadcrumbs, buildBreadcrumbSchema, Crumb } from "@app/common/components/breadcrumbs/breadcrumbs.component";
 import { ConsultationModal } from "@app/common/components/consultation-modal/lazy-consultation-modal";
 import { useCloudinaryImage } from "@app/common/hooks/use-cloudinary-image.hook";
-import { formatPrice } from "@app/common/utils/price-format";
+import { formatPrice, priceNumbers } from "@app/common/utils/price-format";
 import { Mascot } from "@app/modules/main/components/mascot/mascot.component";
 import { PricePageCategory, PricePageService, useGetPricePageQuery } from "../graphql/price-page";
+import { priceRowServicePath } from "../price-row-links";
 
 const BASE_URL = "https://toothfairy.clinic";
 
@@ -114,13 +115,6 @@ const CATEGORIES: Record<string, CategoryConfig> = {
 
 const ORDER = Object.keys(CATEGORIES);
 
-/** Числа з ціни для розмітки: "13 700 - 24 700" -> [13700, 24700]; у "год / 4200" - лише сума після "/". */
-const priceNumbers = (price?: string | null) => {
-  if (!price) return [];
-  const value = /год|хв/i.test(price) ? price.split("/").pop() || "" : price;
-  return (value.replace(/(\d)\s+(?=\d{3}\b)/g, "$1").match(/\d+/g) || []).map(Number);
-};
-
 const offerPrice = (price?: string | null) => {
   const numbers = priceNumbers(price);
   if (numbers.length === 0) return {};
@@ -166,7 +160,7 @@ const PriceCategory: FC<PriceCategoryProps> = ({ category, config, service, isEn
       }
     >
       <div
-        className={`flex flex-col overflow-hidden rounded-2xl bg-white border border-black/5 ${isShort ? "md:flex-row md:items-center" : "lg:sticky lg:top-24"}`}
+        className={`relative flex flex-col overflow-hidden rounded-2xl bg-white border border-black/5 transition-shadow duration-150 ${serviceSlug ? "hover:shadow-lg" : ""} ${isShort ? "md:flex-row md:items-center" : "lg:sticky lg:top-24"}`}
       >
         {service?.mainImage && (
           <div className={`aspect-[16/9] overflow-hidden bg-paleOlive/40 ${isShort ? "md:w-72 lg:w-80 md:aspect-[4/3] shrink-0" : "lg:aspect-[4/3]"}`}>
@@ -188,7 +182,8 @@ const PriceCategory: FC<PriceCategoryProps> = ({ category, config, service, isEn
           {serviceSlug && (
             <Link
               to={`/${lang}/services/${serviceSlug}`}
-              className="group inline-flex items-center gap-2 self-start pt-1 text-base font-semibold text-darkGray underline decoration-paleOlive decoration-2 underline-offset-4 hover:decoration-darkGray transition-colors duration-150"
+              // after: розтягує посилання на всю картку - клікається і фото, і заголовок
+              className="group inline-flex items-center gap-2 self-start pt-1 text-base font-semibold text-darkGray underline decoration-paleOlive decoration-2 underline-offset-4 hover:decoration-darkGray transition-colors duration-150 after:absolute after:inset-0 after:content-['']"
             >
               {serviceName}
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -213,16 +208,33 @@ const PriceCategory: FC<PriceCategoryProps> = ({ category, config, service, isEn
             </tr>
           </thead>
           <tbody>
-            {category.price_list_items.map((item) => (
-              <tr key={item.id} className="border-t border-paleOlive/70 even:bg-palePeach/60">
-                <td className="px-4 md:px-6 py-3 md:py-4 text-base md:text-lg [overflow-wrap:anywhere]">
-                  {(isEn ? item.title_en : item.title)?.trim() || item.title.trim()}
-                </td>
-                <td className="px-4 md:px-6 py-3 md:py-4 text-base md:text-lg font-semibold text-right tabular-nums whitespace-nowrap">
-                  {formatPrice(item.price, isEn)}
-                </td>
-              </tr>
-            ))}
+            {category.price_list_items.map((item) => {
+              const itemTitle = (isEn ? item.title_en : item.title)?.trim() || item.title.trim();
+              // та сама карта, що в GTM-скрипті цін: посилання вже в HTML, скрипт їх не обгортає вдруге
+              const rowPath = priceRowServicePath(title, itemTitle, isEn);
+              return (
+                <tr key={item.id} className="border-t border-paleOlive/70 even:bg-palePeach/60">
+                  <td className="px-4 md:px-6 py-3 md:py-4 text-base md:text-lg [overflow-wrap:anywhere]">
+                    {rowPath ? (
+                      <Link to={rowPath} className="underline decoration-paleOlive decoration-2 underline-offset-4 hover:decoration-darkGray">
+                        {itemTitle}
+                      </Link>
+                    ) : (
+                      itemTitle
+                    )}
+                  </td>
+                  <td className="px-4 md:px-6 py-3 md:py-4 text-base md:text-lg font-semibold text-right tabular-nums whitespace-nowrap">
+                    {rowPath ? (
+                      <Link to={rowPath} className="elva-price-link" data-elva-price="service" tabIndex={-1}>
+                        {formatPrice(item.price, isEn)}
+                      </Link>
+                    ) : (
+                      formatPrice(item.price, isEn)
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
