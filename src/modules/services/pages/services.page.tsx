@@ -255,26 +255,9 @@ export const ServicePage: FC<ServicePageProps> = () => {
               </div>
             </section>
 
-            <SubServices title={t("Послуги напрямку")} items={extras?.sub_services ?? []} isEn={isEn} />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-              <article className="lg:col-span-8">
-                <HtmlContent
-                  html={isEn ? service.description_en : service.description}
-                  fallbackAlt={pageHeading}
-                  className="prose-p:leading-relaxed prose-h2:text-3xl md:prose-h2:text-4xl prose-h2:font-normal prose-h2:mt-12 prose-h2:mb-5 prose-h3:text-2xl prose-h3:font-semibold"
-                />
-              </article>
-              <aside className="lg:col-span-4 lg:sticky lg:top-24">
-                <ServiceBookingCard hasPrices={priceRows.length > 0} />
-              </aside>
-            </div>
-
+            {/* Комерційна частина одразу під першим екраном: скільки коштує, де приймають, хто лікує.
+                Далі - підпослуги, інформаційний текст з БД і FAQ. */}
             <ServicePrices title={`${t("Ціни")}: ${serviceName}`} rows={priceRows} isEn={isEn} />
-
-            {faqList.length > 0 && (
-              <HomeFaq title={t("Часті запитання")} items={faqList} embedded />
-            )}
 
             {service.personnel_services && service.personnel_services.length > 0 && (
               <section aria-labelledby="service-doctors-title" className="flex flex-col gap-6">
@@ -315,6 +298,25 @@ export const ServicePage: FC<ServicePageProps> = () => {
                   })}
                 </ul>
               </section>
+            )}
+
+            <SubServices title={t("Послуги напрямку")} items={extras?.sub_services ?? []} isEn={isEn} />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+              <article className="lg:col-span-8">
+                <HtmlContent
+                  html={isEn ? service.description_en : service.description}
+                  fallbackAlt={pageHeading}
+                  className="prose-p:leading-relaxed prose-h2:text-3xl md:prose-h2:text-4xl prose-h2:font-normal prose-h2:mt-12 prose-h2:mb-5 prose-h3:text-2xl prose-h3:font-semibold"
+                />
+              </article>
+              <aside className="lg:col-span-4 lg:sticky lg:top-24">
+                <ServiceBookingCard hasPrices={priceRows.length > 0} />
+              </aside>
+            </div>
+
+            {faqList.length > 0 && (
+              <HomeFaq title={t("Часті запитання")} items={faqList} embedded />
             )}
           </div>
         </div>

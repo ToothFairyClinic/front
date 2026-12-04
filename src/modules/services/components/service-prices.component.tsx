@@ -39,7 +39,15 @@ export const ServicePrices: FC<ServicePricesProps> = ({ title, rows, isEn }) => 
                   {(isEn ? row.title_en : row.title)?.trim() || row.title.trim()}
                 </td>
                 <td className="px-4 md:px-6 py-3 md:py-4 text-base md:text-lg font-semibold text-right whitespace-nowrap">
-                  {formatPrice(row.price, isEn)}
+                  {/* Посилання на контакти вже в серверному HTML; клас і data-атрибут - як у GTM-скрипта цін:
+                      він такі посилання не обгортає вдруге, а клік по них шле подію price_click */}
+                  <Link
+                    to={`/${lang}/contacts`}
+                    className="elva-price-link underline decoration-dotted decoration-1 underline-offset-[3px] hover:decoration-solid"
+                    data-elva-price="contacts"
+                  >
+                    {formatPrice(row.price, isEn)}
+                  </Link>
                 </td>
               </tr>
             ))}
@@ -51,6 +59,13 @@ export const ServicePrices: FC<ServicePricesProps> = ({ title, rows, isEn }) => 
         {t("Остаточну вартість лікар визначає після огляду. Усі ціни клініки - у")}{" "}
         <Link to={`/${lang}/price-list`} className="underline decoration-paleOlive decoration-2 underline-offset-4 hover:decoration-darkGray">
           {t("прайсі")}
+        </Link>
+        .
+      </p>
+      <p className="-mt-3 text-base md:text-lg text-darkGray/80 dark:text-white/80">
+        {t("Прийом у клініці:")}{" "}
+        <Link to={`/${lang}/contacts`} className="underline decoration-paleOlive decoration-2 underline-offset-4 hover:decoration-darkGray">
+          {t("вул. Вокзальна 22, м. Біла Церква")}
         </Link>
         .
       </p>
