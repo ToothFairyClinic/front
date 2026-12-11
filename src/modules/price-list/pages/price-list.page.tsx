@@ -22,7 +22,7 @@ const COPY = {
     description:
       "Прайс стоматології Зубна Фея у Білій Церкві: актуальні ціни на лікування, профілактику, естетичну стоматологію та інші послуги.",
     lead:
-      "Ціни на лікування дітей і дорослих в одному місці: терапія, хірургія, ортодонтія, протезування та імплантація. Точну вартість лікар назве після огляду, коли складе план лікування.",
+      "Ціни на лікування дітей і дорослих в одному місці: терапія, хірургія, ортодонтія, протезування та імплантація. Точну вартість лікар назве після огляду, коли складе план лікування. Приймаємо за адресою вул. Вокзальна, 22, Біла Церква. Лікування можна оплатити частинами, умови розстрочки пояснить адміністратор.",
     nav: "Розділи прайсу",
     note: "Ціни вказані в гривнях. Остаточну вартість лікар визначає після огляду і знімків.",
     phone: "Зателефонувати",
@@ -33,7 +33,7 @@ const COPY = {
     description:
       "Tooth Fairy dental clinic prices in Bila Tserkva: treatment, prevention, cosmetic dentistry and other services.",
     lead:
-      "Prices for children's and adult treatment in one place: general dentistry, oral surgery, orthodontics, prosthodontics and implants. The dentist gives the exact cost after an examination, once the treatment plan is ready.",
+      "Prices for children's and adult treatment in one place: general dentistry, oral surgery, orthodontics, prosthodontics and implants. The dentist gives the exact cost after an examination, once the treatment plan is ready. The clinic is at 22 Vokzalna St, Bila Tserkva. Treatment can be paid in instalments; our reception team will explain the terms.",
     nav: "Price list sections",
     note: "Prices are in Ukrainian hryvnias. The final cost is set by the dentist after an examination and X-rays.",
     phone: "Call us",

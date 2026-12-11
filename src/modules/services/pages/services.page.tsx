@@ -18,6 +18,7 @@ import { Breadcrumbs, buildBreadcrumbSchema, Crumb } from "@app/common/component
 import { useGetServiceBySlugQuery } from "@app/core/types";
 import { AdvancedImage } from "@cloudinary/react";
 import { doctorPath } from "@app/common/utils/doctors-path";
+import { categoriesLine } from "@app/common/utils/doctor-format";
 import { priceNumbers } from "@app/common/utils/price-format";
 
 const DoctorImageItem: FC<{ imagePublicId: string; altText: string }> = ({ imagePublicId, altText }) => {
@@ -165,9 +166,7 @@ export const ServicePage: FC<ServicePageProps> = () => {
           "@type": "Person",
           "name": isEn ? (doctor.name_en || doctor.name) : doctor.name,
           "url": `https://toothfairy.clinic${doctorPath(currentLang, isEn ? (doctor.slug_en || doctor.slug || doctor.id) : (doctor.slug || doctor.id))}`,
-          "jobTitle": doctor.categories?.[0]?.category
-            ? (isEn && doctor.categories[0].category.title_en ? doctor.categories[0].category.title_en : doctor.categories[0].category.title)
-            : (isEn ? "Dentist" : "Лікар-стоматолог"),
+          "jobTitle": categoriesLine(doctor.categories, isEn) || (isEn ? "Dentist" : "Лікар-стоматолог"),
           "worksFor": { "@id": "https://toothfairy.clinic/#organization" },
         })),
       ],
@@ -298,10 +297,7 @@ export const ServicePage: FC<ServicePageProps> = () => {
                     const doctorName = isEn ? (doctor.name_en || doctor.name) : doctor.name;
                     const doctorSlug = isEn ? (doctor.slug_en || doctor.slug || doctor.id) : (doctor.slug || doctor.id);
 
-                    const primaryCategory = doctor.categories?.[0]?.category;
-                    const doctorCategoryTitle = primaryCategory
-                      ? (isEn && primaryCategory.title_en ? primaryCategory.title_en : primaryCategory.title)
-                      : t("Лікар-стоматолог");
+                    const doctorCategoryTitle = categoriesLine(doctor.categories, isEn) || t("Лікар-стоматолог");
 
                     return (
                       <li key={doctor.id}>
