@@ -80,7 +80,7 @@ export const Header: FC<HeaderProps> = ({ }) => {
       <div className="flex justify-around items-center lg:flex-row">
 
         <div className="flex-shrink-0">
-          <Link to="/" aria-label={t("Зубна Фея — на головну")}>
+          <Link to="/" aria-label={t("Зубна Фея - на головну")}>
             {/* Логотип - WebP 160/320/480 px (6/15/24 КБ) під щільність екрана замість logo.svg (131 КБ, усередині вбудований PNG 2082x1518);
                 object-contain вписує його в рамку так само, як SVG; на сторінці цін логотип - LCP, тому високий пріоритет */}
             {themeStateCurrent ? <img
