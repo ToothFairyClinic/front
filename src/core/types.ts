@@ -5451,7 +5451,7 @@ export type GetOurWorkCaseQueryVariables = Exact<{
 }>;
 
 
-export type GetOurWorkCaseQuery = { __typename?: 'query_root', our_works: Array<{ __typename?: 'our_works', id: any, title: string, title_en?: string | null, description: string, description_en?: string | null, image_before: string, slug?: string | null, slug_en?: string | null, h1?: string | null, h1_en?: string | null, intro?: string | null, intro_en?: string | null, content?: string | null, content_en?: string | null, image_alt?: string | null, image_alt_en?: string | null, seo_title?: string | null, seo_title_en?: string | null, seo_description?: string | null, seo_description_en?: string | null, case_published_at?: any | null, updated_at: any }> };
+export type GetOurWorkCaseQuery = { __typename?: 'query_root', our_works: Array<{ __typename?: 'our_works', id: any, title: string, title_en?: string | null, description: string, description_en?: string | null, image_before: string, image_after?: string | null, slug?: string | null, slug_en?: string | null, h1?: string | null, h1_en?: string | null, intro?: string | null, intro_en?: string | null, content?: string | null, content_en?: string | null, image_alt?: string | null, image_alt_en?: string | null, seo_title?: string | null, seo_title_en?: string | null, seo_description?: string | null, seo_description_en?: string | null, case_published_at?: any | null, updated_at: any }> };
 
 export type GetPageMetadataQueryVariables = Exact<{
   route: Scalars['String']['input'];
@@ -6442,6 +6442,7 @@ export const GetOurWorkCaseDocument = gql`
     description
     description_en
     image_before
+    image_after
     slug
     slug_en
     h1

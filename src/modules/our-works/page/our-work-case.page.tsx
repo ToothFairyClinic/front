@@ -12,6 +12,7 @@ import { SectionHeading } from "@app/modules/main/components/section-heading/sec
 import { ServiceBookingCard } from "@app/modules/services/components/service-booking-card.component";
 import { useGetOurWorkCaseQuery, useGetOurWorkQuery } from "@app/core/types";
 import { OurWorkItem } from "../components/our-work-item/our-work-item.component";
+import { BeforeAfterSlider } from "../components/before-after-slider/before-after-slider.component";
 import { casePath, ourWorkPath } from "../utils/case-path";
 import { splitCaseContent } from "../utils/case-content";
 
@@ -151,26 +152,7 @@ export const OurWorkCasePage: FC = () => {
                   </div>
                 </div>
 
-                <figure className="relative w-full max-w-xl lg:max-w-none mx-auto overflow-hidden rounded-[2rem] bg-paleOlive/40">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={imageUrl(work.image_before, 960)}
-                    srcSet={[480, 720, 960, 1280].map((w) => `${imageUrl(work.image_before, w)} ${w}w`).join(", ")}
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    width={960}
-                    height={960}
-                    alt={alt}
-                    decoding="async"
-                    {...{ fetchpriority: "high" }}
-                    className="w-full h-auto"
-                  />
-                  <span className="absolute left-4 bottom-4 rounded-full bg-white/95 text-darkGray text-sm md:text-base font-semibold px-4 py-1.5 shadow">
-                    {t("До")}
-                  </span>
-                  <span className="absolute right-4 bottom-4 rounded-full bg-white/95 text-darkGray text-sm md:text-base font-semibold px-4 py-1.5 shadow">
-                    {t("Після")}
-                  </span>
-                </figure>
+                <BeforeAfterSlider imageBefore={work.image_before} imageAfter={work.image_after} alt={alt} />
               </div>
             </section>
 

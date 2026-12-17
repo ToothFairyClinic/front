@@ -106,6 +106,7 @@ const resources = {
           "Усі роботи": "All cases",
           "До": "Before",
           "Після": "After",
+          "Порівняння до і після": "Before and after comparison",
           "Інші приклади робіт": "More treatment examples",
           "На жаль, таку сторінку не знайдено": "Sorry, this page was not found",
           "Дивитися відео": "Watch the video",

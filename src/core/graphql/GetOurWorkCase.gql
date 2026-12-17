@@ -8,6 +8,7 @@ query GetOurWorkCase($slug: String!) {
     description
     description_en
     image_before
+    image_after
     slug
     slug_en
     h1
