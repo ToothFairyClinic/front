@@ -152,7 +152,7 @@ export const Footer = () => {
             <button
               type="button"
               onClick={() => setIsConsultationOpen(true)}
-              className="mt-7 w-full sm:w-auto lg:w-full whitespace-nowrap bg-paleOlive text-darkGray font-bold text-base py-3 px-6 rounded-full hover:bg-white transition-colors"
+              className="mt-7 w-full sm:w-auto lg:w-full whitespace-nowrap lg:whitespace-normal text-center leading-snug bg-paleOlive text-darkGray font-bold text-base py-3 px-6 rounded-full hover:bg-white transition-colors"
             >
               {t("Записатися на консультацію")}
             </button>
