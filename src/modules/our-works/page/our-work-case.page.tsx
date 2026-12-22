@@ -13,6 +13,7 @@ import { ServiceBookingCard } from "@app/modules/services/components/service-boo
 import { useGetOurWorkCaseQuery, useGetOurWorkQuery } from "@app/core/types";
 import { OurWorkItem } from "../components/our-work-item/our-work-item.component";
 import { BeforeAfterSlider } from "../components/before-after-slider/before-after-slider.component";
+import { CaseDoctors } from "../components/case-doctors/case-doctors.component";
 import { casePath, ourWorkPath } from "../utils/case-path";
 import { splitCaseContent } from "../utils/case-content";
 
@@ -203,6 +204,8 @@ export const OurWorkCasePage: FC = () => {
                 <ServiceBookingCard hasPrices={false} mascot="wave" />
               </aside>
             </div>
+
+            <CaseDoctors caseSlug={work.slug} />
 
             {otherWorks.length > 0 && (
               <section aria-labelledby="other-works-title" className="flex flex-col gap-8">

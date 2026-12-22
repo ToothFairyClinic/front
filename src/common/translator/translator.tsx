@@ -26,6 +26,7 @@ const resources = {
           "Прийом у клініці:": "Appointments at the clinic:",
           "Записатися": "Book Now",
           "Фахівці, які надають цю послугу": "Specialists who provide this service",
+          "Таке лікування в клініці проводять": "Who provides this treatment at our clinic",
           "Лікарі стоматологічної клініки Зубна Фея у Білій Церкві": "Dentists of the Tooth Fairy dental clinic in Bila Tserkva",
           "Наша команда досвідчених дитячих та дорослих стоматологів у Білій Церкві.": "Our team of experienced pediatric and adult dentists in Bila Tserkva.",
           "Наші лікарі": "Our doctors",
