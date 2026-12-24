@@ -17,9 +17,9 @@ const CHILD_ANAESTHESIA: CaseDoctorsSource = {
  * Ключ - slug (UA) кейсу; кейс без запису показується без блоку лікарів.
  */
 const CASE_DOCTORS: Record<string, CaseDoctorsSource> = {
-  "dytiachyi-protez-pislia-vydalennia-riztsiv": CHILD_ANAESTHESIA,
+  "dytiachyi-protez-pislia-vydalennia-riztsiv": { services: [], doctors: ["poberezhnyk-olha"] },
   "kompleksne-likuvannia-molochnykh-zubiv": CHILD_ANAESTHESIA,
-  "likuvannia-14-molochnykh-zubiv-pid-narkozom": CHILD_ANAESTHESIA,
+  "likuvannia-14-molochnykh-zubiv-pid-narkozom": { services: [], doctors: ["kharchenko-maryna"] },
   "likuvannia-kariiesu-perednikh-zubiv-u-dytyny": CHILD_ANAESTHESIA,
   "likuvannia-kariiesu-ta-restavratsiia-molochnykh-zubiv": CHILD_ANAESTHESIA,
   "restavratsiia-molochnykh-zubiv-pid-narkozom": CHILD_ANAESTHESIA,

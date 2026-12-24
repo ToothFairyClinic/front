@@ -5688,7 +5688,7 @@ export type GetDoctorBySlugSuspenseQueryHookResult = ReturnType<typeof useGetDoc
 export type GetDoctorBySlugQueryResult = Apollo.QueryResult<GetDoctorBySlugQuery, GetDoctorBySlugQueryVariables>;
 export const GetOurWorkDocument = gql`
     query GetOurWork {
-  our_works {
+  our_works(order_by: [{ case_published_at: desc_nulls_last }, { slug: asc }]) {
     description
     description_en
     id
